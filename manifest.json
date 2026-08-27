@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Unicorn Seller Insights+",
+  "version": "1.0.1",
+  "description": "Enhances Unicorn Auctions seller insights with fee estimates and extra metrics.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "*://unicornauctions.com/*",
+    "*://www.unicornauctions.com/*",
+    "*://*.unicornauctions.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://unicornauctions.com/*",
+        "*://www.unicornauctions.com/*",
+        "*://*.unicornauctions.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Unicorn Seller Insights+",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}

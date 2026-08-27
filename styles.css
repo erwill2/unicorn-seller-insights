@@ -1,0 +1,60 @@
+/* Highlight enhanced / extension-added insight cards */
+.usi-enhanced {
+  outline: 1px solid rgba(180, 130, 80, 0.35);
+  background: linear-gradient(
+    180deg,
+    rgba(180, 130, 80, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+.usi-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5c3d1e;
+  background: rgba(180, 130, 80, 0.2);
+  vertical-align: middle;
+}
+
+.usi-sub {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+  line-height: 1.25;
+}
+
+.usi-tooltip-body {
+  white-space: normal;
+}
+
+.usi-row-wrap {
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  overflow: visible !important;
+  content-visibility: visible !important;
+  min-height: 0 !important;
+}
+
+/* DaisyUI collapse starts closed / overflow-hidden; keep extra cards visible. */
+.usi-row-wrap.hidden {
+  display: flex !important;
+}
+
+.collapse.usi-collapse-open,
+.collapse:has(.usi-row-wrap) {
+  overflow: visible !important;
+  grid-template-rows: max-content 1fr !important;
+}
+
+.usi-row-wrap > div {
+  min-width: 140px;
+}
+
