@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check JavaScript files
+        run: |
+          node - <<'JS'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const { execFileSync } = require('node:child_process');
+          const skip = new Set(['.git', 'node_modules', 'dist', 'build', 'backups', 'backup']);
+          let count = 0;
+          function walk(dir) {
+            for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (skip.has(ent.name)) continue;
+              const full = path.join(dir, ent.name);
+              if (ent.isDirectory()) walk(full);
+              else if (/\.(m|c)?js$/.test(ent.name)) {
+                execFileSync(process.execPath, ['--check', full], { stdio: 'inherit' });
+                count++;
+              }
+            }
+          }
+          walk('.');
+          console.log(`Syntax-checked ${count} JS files`);
+          JS
+      - name: Run Node test suite
+        run: |
+          if ls tests/*.test.* >/dev/null 2>&1; then
+            node --test tests/*.test.*
+          fi
